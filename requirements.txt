@@ -1,0 +1,11 @@
+streamlit
+google-genai
+python-pptx
+pydantic
+ddgs
+matplotlib
+Pillow
+requests
+pypdf
+python-docx
+gTTS
