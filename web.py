@@ -54,6 +54,22 @@ with f2:
     plik_logo = st.file_uploader("Własne logo (PNG / JPG):", type=["png", "jpg", "jpeg"])
 
 szukaj_online = st.checkbox("Przeszukaj internet w poszukiwaniu aktualnych danych", value=True)
+import time
+
+def zapytaj_ai(client, contents, config=None):
+    modele = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+    ostatni_blad = None
+    for proba in range(5):
+        try:
+            return client.models.generate_content(model=modele[proba % 2], contents=contents, config=config)
+        except Exception as e:
+            ostatni_blad = e
+            if any(k in str(e).lower() for k in ["503", "429", "overloaded", "unavailable"]):
+                st.toast(f"Serwer chwilowo zajęty – ponawiam próbę ({proba + 1}/5)...")
+                time.sleep(3)
+            else:
+                raise e
+    raise ostatni_blad
 
 if st.button("🚀 Generuj prezentację STUDIO 4.0", type="primary", use_container_width=True):
     if not api_key:
