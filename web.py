@@ -12,8 +12,12 @@ st.caption("5 Agentów AI • Pamięć długotrwała • Lektor PL • Dokumenty
 # Pasek boczny - Konfiguracja i Mozg AI
 with st.sidebar:
     st.header("⚙️ Ustawienia")
-    domyslny_klucz = pamiec.wczytaj_klucz_api()
-    api_key = st.text_input("Klucz Google Gemini API:", value=domyslny_klucz, type="password")
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+        st.success("✅ Klucz API połączony z chmurą")
+    except Exception:
+        api_key = st.text_input("Klucz Google Gemini API:", value=pamiec.wczytaj_klucz_api(), type="password")
+
     
     st.divider()
     p = pamiec.wczytaj_pamiec()
